@@ -246,6 +246,36 @@ section .k::before{content:"";width:24px;height:2px;background:var(--gold)}
 .cursor-ready .btn,.cursor-ready .navlinks .contact{translate:var(--mag-x,0px) var(--mag-y,0px);transition:translate .2s ease-out,transform .25s,box-shadow .25s}
 }
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.abra-pointer,.abra-pointer-ring,.abra-pointer-trail,.abra-pointer-wave{display:none!important}}
+
+/* Aurora dimensional surfaces */
+:root{--bg:#e0e8f3;--card:#edf3fa;--line:#b9c9db;--fg:#10263e;--mut:#475e78;--paper:#e0e8f3;--ink:#10263e;--muted:#475e78}
+body{background:radial-gradient(ellipse at 10% 20%,#f5e6ce88,transparent 36%),radial-gradient(ellipse at 90% 48%,#9bbde488,transparent 40%),linear-gradient(145deg,#e6edf7,#c9d9ec 65%,#e8dfce);background-attachment:fixed}
+.co,.directory-card,.group-card,.card,.founder-panel,.fd,.quick,.inspiration,.brand-strip a,details,.stats ul,.tg>div{background:linear-gradient(145deg,#f4f7fc,#dce8f5);border-color:#b4c6da;box-shadow:0 2px 0 #ffffff88 inset,0 8px 0 -5px #8fa8c1,0 18px 36px -25px #18365388}
+.directory-card:hover,.group-card:hover,.card:hover,.co:hover{background:linear-gradient(145deg,#fff0d8,#dce9f8)}
+.business-photo,.hero-media{background:linear-gradient(135deg,#adc4dd,#e5d8c1);border-color:#a2b8ce}
+.business-photo{height:auto;aspect-ratio:16/9}.business-photo>img{width:100%;height:100%;object-fit:contain}
+.hero-media img{height:auto;aspect-ratio:16/9;object-fit:contain}
+.directory-logo,.group-card img,.brandmark,.identity img,.mono.branded,.photo-logo{background:#f3f6fa!important}
+.responsibility{background:linear-gradient(135deg,#cfe4db,#e0e9f5)}
+.tech,.jr{background:radial-gradient(ellipse at 85% 0,#284e75,#091b31 65%);color:#f1f5fc}
+.tech .card,.jr .card{background:linear-gradient(145deg,#203d5d,#142b45);border-color:#365674;box-shadow:0 8px 24px #0003;color:#f2f6fc}
+.tech .card p{color:#c5d5e7}
+.notice{background:#e7d8bc;color:#493b24}
+:root[data-theme=dark]{--bg:#0c1a2c;--card:#162e49;--fg:#edf3fb;--mut:#b9cce2;--line:#37516e}
+:root[data-theme=dark] body{background:radial-gradient(ellipse at 85% 20%,#294b70,#0c1a2c 60%)}
+:root[data-theme=dark] :is(.co,.directory-card,.fd,.brand-strip a,details,.stats ul,.tg>div){background:linear-gradient(145deg,#203b59,#14283f);border-color:#37516e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):has(.theme-toggle){--bg:#0c1a2c;--card:#162e49;--fg:#edf3fb;--mut:#b9cce2;--line:#37516e}:root:not([data-theme=light]):has(.theme-toggle) body{background:radial-gradient(ellipse at 85% 20%,#294b70,#0c1a2c 60%)}:root:not([data-theme=light]):has(.theme-toggle) :is(.co,.directory-card,.fd,.brand-strip a,details,.stats ul,.tg>div){background:linear-gradient(145deg,#203b59,#14283f);border-color:#37516e}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.abra-pointer{width:9px;height:9px;background:#ffe3a3;border:1px solid #a86913;box-shadow:0 0 10px #ffc451,0 0 24px #ffc45188}
+.abra-pointer-ring{width:46px;height:46px;border:1px solid #b17b27;box-shadow:0 0 14px #eab34b66,inset 0 0 12px #ffcf6622;background:#f5bd3710}
+.abra-pointer-ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;border-top-color:#f8cb73;border-bottom-color:#95601b;animation:cursor-orbit 2s linear infinite}
+.abra-pointer-ring::after{content:"";position:absolute;inset:5px;border:1px dotted #c59548;border-radius:50%}
+.abra-pointer-ring.hot{width:68px;height:68px;background:#f6ba3929;box-shadow:0 0 24px #eab34b88}
+.abra-pointer-ring.down{width:28px;height:28px}
+.abra-pointer-trail{background:#e8ae42;box-shadow:0 0 12px #eeb44d99}
+@keyframes cursor-orbit{to{transform:rotate(360deg)}}
+.abra-pointer-wave{border:2px solid #cf9a31;box-shadow:0 0 12px #f2b84b99}
+}
 </style>
 <link rel="icon" href="https://www.abragroup.in/logos/abra%20group.png"><meta property="og:image" content="https://www.abragroup.in/logos/abra%20group.png"></head>
 <body>
