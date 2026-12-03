@@ -138,19 +138,62 @@ footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}footer b{col
 @keyframes nudge{0%,90%,100%{transform:none}95%{transform:translateY(-6px)}}
 @media(max-width:560px){.wa span{display:none}.wa{padding:.9rem}.btn{padding:.8rem 1.2rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.hero h1 span b{transform:none}.hero p,.hero .ctas{opacity:1}.path::after{transform:scaleX(1)}.path .st i{transform:scale(1)}}
+
+/* Motion and visual refinement */
+:root{--gold:#f2b84b;--r:26px}
+body{background-image:radial-gradient(ellipse at 90% 22%,rgba(55,111,179,.09),transparent 35%),radial-gradient(ellipse at 0% 65%,rgba(242,184,75,.08),transparent 35%)}
+header{background:rgba(11,27,43,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.1)}
+.hero{isolation:isolate;background:radial-gradient(ellipse at 80% 20%,#234d82,transparent 60%),linear-gradient(125deg,#081321,#112e50 70%,#0b1b2b);min-height:min(700px,85vh);display:grid;align-items:center}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at var(--hx,70%) var(--hy,40%),rgba(242,184,75,.13),transparent 38%);pointer-events:none}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:99px;padding:7px 14px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:1.3rem;color:#e5eefa}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(242,184,75,.15);animation:signal 2s infinite}
+@keyframes signal{50%{box-shadow:0 0 0 9px rgba(242,184,75,0)}}
+.hero h1 span:nth-child(2) b{background:linear-gradient(100deg,#f2b84b,#fff0bd,#f2b84b);background-size:200% auto;background-clip:text;-webkit-text-fill-color:transparent;animation:up .9s .12s forwards,shine 6s 1s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.net{filter:drop-shadow(0 18px 48px rgba(0,0,0,.28));animation:floatNet 7s ease-in-out infinite;transition:filter .4s}
+@keyframes floatNet{50%{transform:translateY(-9px)}}
+.net .n:hover{filter:drop-shadow(0 0 13px rgba(242,184,75,.65))}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s}
+.btn:hover::after{transform:translateX(120%)}
+.stats ul{border:1px solid var(--line);backdrop-filter:blur(16px)}
+.stats li{transition:background .3s}.stats li:hover{background:rgba(242,184,75,.09)}
+section .k{letter-spacing:.14em;text-transform:uppercase;font-size:.73rem;display:flex;align-items:center;gap:10px}
+section .k::before{content:"";width:24px;height:2px;background:var(--gold)}
+.js .rv{transform:translateY(32px) scale(.985);transition:opacity .75s ease,transform .85s cubic-bezier(.16,1,.3,1);transition-delay:var(--delay,0ms)}
+.js .rv.in{transform:none}
+.co,.tg>div,.fd,details{position:relative;isolation:isolate}
+.co::after,.tg>div::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(242,184,75,.14),transparent 75%);transition:opacity .4s}
+.co:hover::after,.tg>div:hover::after{opacity:1}
+.co:hover{border-color:var(--c);box-shadow:0 18px 45px -30px var(--c)}
+.tg>div{box-shadow:0 12px 35px -28px rgba(20,40,70,.4)}
+.tg>div:hover{transform:translateY(-6px)}
+.tg>div .tech-num{float:right;color:var(--mut);font:700 .76rem 'Syne',sans-serif;letter-spacing:.1em}
+.motion-cursor{position:fixed;top:0;left:0;z-index:100;pointer-events:none;width:32px;height:32px;border:1px solid rgba(242,184,75,.85);border-radius:50%;opacity:0;transition:opacity .2s,width .2s,height .2s,background .2s;transform:translate(-50%,-50%)}
+.motion-cursor.hot{width:49px;height:49px;background:rgba(242,184,75,.12)}
+.nav a.l.active{opacity:1;color:var(--gold)}
+.theme-toggle{border:1px solid rgba(255,255,255,.25);border-radius:50%;background:transparent;color:#fff;width:40px;height:40px;font-size:20px;cursor:pointer;display:grid;place-items:center;flex:none}
+.theme-toggle:hover{background:rgba(255,255,255,.12)}
+.nav ul{gap:clamp(.5rem,2vw,1.6rem)}
+.back-top{position:fixed;bottom:5.4rem;right:1rem;z-index:54;border:1px solid var(--line);background:var(--card);color:var(--fg);width:44px;height:44px;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+.back-top.show{opacity:1;visibility:visible;transform:none}
+@media(max-width:900px){.hero{min-height:0}.hero .net{max-width:420px}}
+@media(max-width:480px){.logo{font-size:.9rem;gap:.35rem}.logo i{width:32px;height:32px}.nav .btn{font-size:.78rem;padding:.65rem .8rem}.theme-toggle{width:34px;height:34px}.nav ul{gap:.4rem}.hero h1{font-size:clamp(2.1rem,10vw,3.1rem)}}
+@media(prefers-reduced-motion:reduce){.motion-cursor{display:none}.js .rv{transform:none;opacity:1}.net{animation:none}.hero h1 span:nth-child(2) b{animation:none;transform:none}.back-top{transition:none}}
+
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <header><div class="w nav">
   <a class="logo" href="#top" aria-label="Abra Group home"><i>A</i>Abra<span>Group</span></a>
-  <ul><li><a class="l" href="#companies">Companies</a></li><li><a class="l" href="#connected">How it connects</a></li><li><a class="l" href="#technology">Technology</a></li><li><a class="l" href="#faq">FAQ</a></li><li><a class="btn" href="#contact">Contact us</a></li></ul>
+  <ul><li><a class="l" href="#companies">Companies</a></li><li><a class="l" href="#connected">How it connects</a></li><li><a class="l" href="#technology">Technology</a></li><li><a class="l" href="#faq">FAQ</a></li><li><button type="button" class="theme-toggle" aria-label="Switch theme">☾</button></li><li><a class="btn" href="#contact">Contact us</a></li></ul>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="w">
   <div>
-    <h1><span><b>Five businesses.</b></span><span><b>One connected</b></span><span><b>vision.</b></span></h1>
+    <div class="eyebrow">Built in Bengaluru · Connected by technology</div><h1><span><b>Five businesses.</b></span><span><b>One connected</b></span><span><b>vision.</b></span></h1>
     <p>Every Abra company is technology-led. Logistics, e-commerce, construction, travel and global trading run on smart software, live tracking and trained people, all from Bengaluru.</p>
     <div class="ctas"><a class="btn" href="#companies">Explore our companies</a><a class="btn o" href="#contact">Talk to the group</a></div>
   </div>
@@ -273,6 +316,28 @@ document.querySelectorAll('[data-to]').forEach(function(el){co.observe(el)});
 /* journey path + progress bar */
 var p=document.getElementById('path');new IntersectionObserver(function(e){if(e[0].isIntersecting)p.classList.add('in')},{threshold:.4}).observe(p);
 var bar=document.getElementById('bar');addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script>
+<div class="motion-cursor" aria-hidden="true"></div><button class="back-top" type="button" aria-label="Back to top">↑</button><script>
+(function(){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const root=document.documentElement;
+ const toggle=document.querySelector('.theme-toggle');
+ function syncTheme(){const dark=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);toggle.textContent=dark?'☀':'☾';toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');}
+ try{const saved=localStorage.getItem('abra-theme');if(saved==='dark'||saved==='light')root.dataset.theme=saved;}catch(e){}
+ syncTheme();toggle.addEventListener('click',()=>{const dark=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('abra-theme',root.dataset.theme)}catch(e){}syncTheme()});
+ document.querySelectorAll('.tg>div,.co,.vals>div,.faq details').forEach((el,i)=>el.style.setProperty('--delay',reduced?'0ms':(i%3)*90+'ms'));
+ document.querySelectorAll('.tg>div').forEach((el,i)=>{const num=document.createElement('span');num.className='tech-num';num.textContent=String(i+1).padStart(2,'0');num.setAttribute('aria-hidden','true');el.prepend(num)});
+ const top=document.querySelector('.back-top');const links=[...document.querySelectorAll('.nav a.l')];
+ function scrollUI(){top.classList.toggle('show',scrollY>650);let active='';links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<180)active=a.getAttribute('href')});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===active));}
+ addEventListener('scroll',scrollUI,{passive:true});scrollUI();top.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduced?'instant':'smooth'}));
+ if(!reduced&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+ const cursor=document.querySelector('.motion-cursor');let x=0,y=0,cx=0,cy=0,raf=0,visible=false;
+ function tick(){cx+=(x-cx)*.24;cy+=(y-cy)*.24;cursor.style.left=cx+'px';cursor.style.top=cy+'px';if(visible&&(Math.abs(x-cx)+Math.abs(y-cy)>.1))raf=requestAnimationFrame(tick);else raf=0;}
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!visible){cx=x;cy=y;visible=true;cursor.style.opacity='1'}cursor.classList.toggle('hot',!!e.target.closest('a,button,summary'));if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
+ document.addEventListener('pointerleave',()=>{visible=false;cursor.style.opacity='0'});
+ document.querySelectorAll('.co,.tg>div,.hero').forEach(el=>el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-b.left+'px');el.style.setProperty('--my',e.clientY-b.top+'px');el.style.setProperty('--hx',e.clientX-b.left+'px');el.style.setProperty('--hy',e.clientY-b.top+'px')},{passive:true}));
+ }
+})();
 </script>
 </body>
 </html>
